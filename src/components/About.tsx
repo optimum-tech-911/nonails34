@@ -1,6 +1,7 @@
 import { ArrowUpRight, Gem, ShieldCheck, WandSparkles } from 'lucide-react';
 import { useScrollReveal, useStaggerReveal, useParallax } from '../hooks/useAnimations';
 import { siteImages } from '../data/siteImages';
+import { Link } from 'react-router-dom';
 
 export function About() {
   const features = [
@@ -61,12 +62,12 @@ export function About() {
               ))}
             </div>
 
-            <a href="#services" className="about-reveal group mt-10 inline-flex items-center gap-3 text-sm font-semibold text-brand-burgundy">
+            <Link to="/services" className="about-reveal group mt-10 inline-flex items-center gap-3 text-sm font-semibold text-brand-burgundy">
               Découvrir mon approche
               <span className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-burgundy/20 transition-all group-hover:rotate-45 group-hover:bg-brand-burgundy group-hover:text-brand-cream">
                 <ArrowUpRight className="h-4 w-4" />
               </span>
-            </a>
+            </Link>
           </div>
           
           <div className="order-1 lg:order-2 relative px-4 sm:px-0 about-reveal">

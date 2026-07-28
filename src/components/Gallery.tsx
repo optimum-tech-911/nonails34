@@ -53,9 +53,9 @@ export function Gallery() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="gallery-reveal mx-auto mb-12 max-w-3xl text-center md:mb-16">
           <div className="editorial-kicker mb-6">Le carnet de créations</div>
-          <h2 className="mb-6 font-serif text-4xl leading-[1.05] text-brand-chocolate md:text-6xl">Des détails qui <em className="font-normal text-brand-burgundy">changent tout.</em></h2>
+          <h1 className="mb-6 font-serif text-4xl leading-[1.05] text-brand-chocolate md:text-6xl">Des détails qui <em className="font-normal text-brand-burgundy">changent tout.</em></h1>
           <p className="text-base leading-relaxed text-brand-chocolate/60 md:text-lg">
-            French dessinée au millimètre, reflets miroir ou lignes libres : explorez les univers qui peuvent inspirer votre prochain rendez-vous.
+            De la french dessinée au millimètre au nail art peint à main levée, en passant par les reflets chromés et les reliefs sculptés : voici ce qu'on peut imaginer ensemble. Filtrez par style pour trouver le vôtre.
           </p>
         </div>
 
@@ -85,27 +85,31 @@ export function Gallery() {
               key={item.id}
               type="button"
               onClick={() => setSelectedId(item.id)}
-              aria-label={`Agrandir : ${item.alt}`}
+              aria-label={`Agrandir : ${item.title}`}
               className="gallery-item luxury-card group relative w-full break-inside-avoid cursor-zoom-in overflow-hidden rounded-[1.5rem] text-left transition-all duration-500 hover:-translate-y-1"
             >
-              <img 
-                src={item.src} 
-                alt={item.alt} 
+              <img
+                src={item.src}
+                alt={item.alt}
                 className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1"
                 loading="lazy"
               />
-              <div className="gallery-item-caption absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-brand-chocolate/90 via-brand-chocolate/20 to-transparent p-6 opacity-0 transition-opacity duration-500 group-hover:opacity-100 md:p-8">
-                <div className="translate-y-4 group-hover:translate-y-0 transition-transform duration-500 flex justify-between items-end">
-                  <div>
-                    <span className="block text-brand-gold text-xs font-medium tracking-widest uppercase mb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+              {/* Touch screens never fire hover, so the caption stays visible below md. */}
+              <div className="gallery-item-caption absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-brand-chocolate/90 via-brand-chocolate/25 to-transparent p-6 transition-opacity duration-500 md:p-8 md:opacity-0 md:group-hover:opacity-100">
+                <div className="flex items-end justify-between gap-4 transition-transform duration-500 md:translate-y-4 md:group-hover:translate-y-0">
+                  <div className="min-w-0">
+                    <span className="mb-2 block text-xs font-medium uppercase tracking-widest text-brand-gold">
                       {item.category}
                     </span>
-                    <span className="block text-white font-serif text-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-150">
-                      {item.alt}
+                    <span className="block font-serif text-xl text-white">
+                      {item.title}
                     </span>
+                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-white/70 sm:line-clamp-3">
+                      {item.description}
+                    </p>
                   </div>
-                  <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-200 group-hover:bg-white/30 hover:scale-110">
-                    <Maximize2 className="w-4 h-4 text-white" />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm transition hover:scale-110 group-hover:bg-white/30">
+                    <Maximize2 className="h-4 w-4 text-white" />
                   </div>
                 </div>
               </div>
@@ -131,10 +135,11 @@ export function Gallery() {
             <ChevronLeft className="h-5 w-5" />
           </button>
           <figure className="flex max-h-[88svh] max-w-5xl flex-col items-center">
-            <img src={selectedItem.src} alt={selectedItem.alt} className="max-h-[76svh] max-w-full rounded-[1.5rem] object-contain shadow-2xl" />
-            <figcaption className="mt-5 text-center">
+            <img src={selectedItem.src} alt={selectedItem.alt} className="max-h-[68svh] max-w-full rounded-[1.5rem] object-contain shadow-2xl" />
+            <figcaption className="mt-5 max-w-xl text-center">
               <span className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-brand-gold">{selectedItem.category}</span>
-              <p className="mt-1 font-serif text-xl text-white">{selectedItem.alt}</p>
+              <p className="mt-1 font-serif text-xl text-white">{selectedItem.title}</p>
+              <p className="mt-2 text-sm leading-relaxed text-white/70">{selectedItem.description}</p>
             </figcaption>
           </figure>
           <button type="button" onClick={() => showRelativeItem(1)} className="absolute right-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white hover:text-brand-chocolate md:right-8" aria-label="Création suivante">

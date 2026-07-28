@@ -12,7 +12,7 @@ export function Reviews() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="reviews-reveal text-center mb-16 md:mb-20">
           <div className="editorial-kicker editorial-kicker-light mb-6">Paroles de clientes</div>
-          <h2 className="mb-6 font-serif text-4xl leading-[1.05] text-brand-cream md:text-6xl">Elles en parlent <em className="font-normal text-brand-gold">le mieux.</em></h2>
+          <h1 className="mb-6 font-serif text-4xl leading-[1.05] text-brand-cream md:text-6xl">Elles en parlent <em className="font-normal text-brand-gold">le mieux.</em></h1>
           <div className="flex items-center justify-center gap-4">
             <div className="flex gap-1 text-brand-gold">{[...Array(5)].map((_, index) => <Star key={index} size={15} fill="currentColor" />)}</div>
             <span className="h-4 w-px bg-brand-cream/20" />

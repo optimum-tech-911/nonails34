@@ -1,0 +1,460 @@
+{
+  "generatedAt": "2026-07-18T23:17:23.566Z",
+  "routes": [
+    {
+      "viewport": 1440,
+      "name": "overview",
+      "route": "/",
+      "title": "Bonsoir Sarah",
+      "screenshot": "desktop-overview.png",
+      "scroll": 1440,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 1440,
+      "name": "reservations",
+      "route": "/reservations",
+      "title": "Réservations",
+      "screenshot": "desktop-reservations.png",
+      "scroll": 1440,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 1440,
+      "name": "messages",
+      "route": "/messages",
+      "title": "Messages",
+      "screenshot": "desktop-messages.png",
+      "scroll": 1440,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 1440,
+      "name": "clients",
+      "route": "/clients",
+      "title": "Clientes",
+      "screenshot": "desktop-clients.png",
+      "scroll": 1440,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 1440,
+      "name": "team",
+      "route": "/equipe",
+      "title": "Équipe & accès",
+      "screenshot": "desktop-team.png",
+      "scroll": 1440,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 1440,
+      "name": "checkout",
+      "route": "/encaissement",
+      "title": "Encaissement",
+      "screenshot": "desktop-checkout.png",
+      "scroll": 1440,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 1440,
+      "name": "services",
+      "route": "/services",
+      "title": "Prestations",
+      "screenshot": "desktop-services.png",
+      "scroll": 1440,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 1440,
+      "name": "inventory",
+      "route": "/stock",
+      "title": "Stock",
+      "screenshot": "desktop-inventory.png",
+      "scroll": 1440,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 1440,
+      "name": "reports",
+      "route": "/rapports",
+      "title": "Rapports",
+      "screenshot": "desktop-reports.png",
+      "scroll": 1440,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 1440,
+      "name": "settings",
+      "route": "/parametres",
+      "title": "Paramètres",
+      "screenshot": "desktop-settings.png",
+      "scroll": 1440,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 1024,
+      "name": "overview",
+      "route": "/",
+      "title": "Bonsoir Sarah",
+      "screenshot": "tablet-overview.png",
+      "scroll": 1024,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 1024,
+      "name": "reservations",
+      "route": "/reservations",
+      "title": "Réservations",
+      "screenshot": "tablet-reservations.png",
+      "scroll": 1024,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 1024,
+      "name": "messages",
+      "route": "/messages",
+      "title": "Messages",
+      "screenshot": "tablet-messages.png",
+      "scroll": 1024,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 1024,
+      "name": "clients",
+      "route": "/clients",
+      "title": "Clientes",
+      "screenshot": "tablet-clients.png",
+      "scroll": 1024,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 1024,
+      "name": "team",
+      "route": "/equipe",
+      "title": "Équipe & accès",
+      "screenshot": "tablet-team.png",
+      "scroll": 1024,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 1024,
+      "name": "checkout",
+      "route": "/encaissement",
+      "title": "Encaissement",
+      "screenshot": "tablet-checkout.png",
+      "scroll": 1024,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 1024,
+      "name": "services",
+      "route": "/services",
+      "title": "Prestations",
+      "screenshot": "tablet-services.png",
+      "scroll": 1024,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 1024,
+      "name": "inventory",
+      "route": "/stock",
+      "title": "Stock",
+      "screenshot": "tablet-inventory.png",
+      "scroll": 1024,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 1024,
+      "name": "reports",
+      "route": "/rapports",
+      "title": "Rapports",
+      "screenshot": "tablet-reports.png",
+      "scroll": 1024,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 1024,
+      "name": "settings",
+      "route": "/parametres",
+      "title": "Paramètres",
+      "screenshot": "tablet-settings.png",
+      "scroll": 1024,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 390,
+      "name": "overview",
+      "route": "/",
+      "title": "Bonsoir Sarah",
+      "screenshot": "mobile-overview.png",
+      "scroll": 390,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 390,
+      "name": "reservations",
+      "route": "/reservations",
+      "title": "Réservations",
+      "screenshot": "mobile-reservations.png",
+      "scroll": 390,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 390,
+      "name": "messages",
+      "route": "/messages",
+      "title": "Messages",
+      "screenshot": "mobile-messages.png",
+      "scroll": 390,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 390,
+      "name": "clients",
+      "route": "/clients",
+      "title": "Clientes",
+      "screenshot": "mobile-clients.png",
+      "scroll": 390,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 390,
+      "name": "team",
+      "route": "/equipe",
+      "title": "Équipe & accès",
+      "screenshot": "mobile-team.png",
+      "scroll": 390,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 390,
+      "name": "checkout",
+      "route": "/encaissement",
+      "title": "Encaissement",
+      "screenshot": "mobile-checkout.png",
+      "scroll": 390,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 390,
+      "name": "services",
+      "route": "/services",
+      "title": "Prestations",
+      "screenshot": "mobile-services.png",
+      "scroll": 390,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 390,
+      "name": "inventory",
+      "route": "/stock",
+      "title": "Stock",
+      "screenshot": "mobile-inventory.png",
+      "scroll": 390,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 390,
+      "name": "reports",
+      "route": "/rapports",
+      "title": "Rapports",
+      "screenshot": "mobile-reports.png",
+      "scroll": 390,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    },
+    {
+      "viewport": 390,
+      "name": "settings",
+      "route": "/parametres",
+      "title": "Paramètres",
+      "screenshot": "mobile-settings.png",
+      "scroll": 390,
+      "overflow": false,
+      "emptyControls": [],
+      "duplicateIds": []
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "accessibility": [
+    {
+      "name": "overview",
+      "route": "/",
+      "violations": []
+    },
+    {
+      "name": "reservations",
+      "route": "/reservations",
+      "violations": []
+    },
+    {
+      "name": "messages",
+      "route": "/messages",
+      "violations": []
+    },
+    {
+      "name": "clients",
+      "route": "/clients",
+      "violations": []
+    },
+    {
+      "name": "team",
+      "route": "/equipe",
+      "violations": []
+    },
+    {
+      "name": "checkout",
+      "route": "/encaissement",
+      "violations": []
+    },
+    {
+      "name": "services",
+      "route": "/services",
+      "violations": []
+    },
+    {
+      "name": "inventory",
+      "route": "/stock",
+      "violations": []
+    },
+    {
+      "name": "reports",
+      "route": "/rapports",
+      "violations": []
+    },
+    {
+      "name": "settings",
+      "route": "/parametres",
+      "violations": []
+    }
+  ],
+  "interactions": [
+    {
+      "name": "Global command palette opens and closes",
+      "status": "passed"
+    },
+    {
+      "name": "New appointment modal opens and closes",
+      "status": "passed"
+    },
+    {
+      "name": "Notification panel opens",
+      "status": "passed"
+    },
+    {
+      "name": "Reservations week/day/list modes work",
+      "status": "passed"
+    },
+    {
+      "name": "Messages can be opened and replied to",
+      "status": "passed"
+    },
+    {
+      "name": "Client drawer opens",
+      "status": "passed"
+    },
+    {
+      "name": "Service edit modal opens",
+      "status": "passed"
+    },
+    {
+      "name": "Inventory drawer and restock action work",
+      "status": "passed"
+    },
+    {
+      "name": "Checkout selection exposes payment action",
+      "status": "passed"
+    },
+    {
+      "name": "Settings tabs switch",
+      "status": "passed"
+    },
+    {
+      "name": "Primary actions expose visible hover feedback",
+      "status": "passed"
+    },
+    {
+      "name": "Keyboard focus is clearly visible",
+      "status": "passed"
+    },
+    {
+      "name": "A complete appointment can be created",
+      "status": "passed"
+    },
+    {
+      "name": "A new service is created and rendered",
+      "status": "passed"
+    },
+    {
+      "name": "Profile and settings utility actions respond",
+      "status": "passed"
+    }
+  ],
+  "summary": {
+    "interactionFailures": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "overflows": 0,
+    "emptyControls": 0,
+    "duplicateIds": 0,
+    "accessibility": 0
+  }
+}

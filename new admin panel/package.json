@@ -1,0 +1,30 @@
+{
+  "name": "latelier-admin",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --pretty false",
+    "verify:ui": "npm run build && npm run verify:interactions && npm run verify:visual",
+    "verify:interactions": "node scripts/verify-interactions.mjs",
+    "verify:visual": "node scripts/verify-visual.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "1.25.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "react-router-dom": "7.18.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.3",
+    "axe-core": "^4.12.1",
+    "playwright-core": "^1.61.1",
+    "typescript": "7.0.2",
+    "vite": "8.1.5"
+  }
+}

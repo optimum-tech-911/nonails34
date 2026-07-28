@@ -1,71 +1,90 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { ContactShadows, Environment, Lightformer, useGLTF, useTexture } from '@react-three/drei';
+import { ContactShadows, Environment, Lightformer, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import { nailDesigns } from '../data/nailDesigns';
-import nailBaseUrl from '../../nail-base.glb?url';
+import { nailOutlines, type NailOutline } from '../data/nailOutlines';
 
 type ScrollNailWindow = Window & {
   __updateNail?: (progress: number) => void;
 };
+
+const NAIL_HEIGHT = 3.25;
+const COLUMNS = 56;         // samples across the nail
+const DOME_RATIO = 0.17;    // dome height as a fraction of the nail's own width
+const UNDERSIDE = 0.35;     // the back of the nail is a shallower version of the dome
+const TIP_DROOP = 0.05;     // gentle lengthwise curve toward the free edge
 
 function smoothstep(value: number) {
   return value * value * (3 - 2 * value);
 }
 
 /**
- * Extract the real nail mesh from the supplied GLB and normalize it to the
- * hero's coordinate system without changing its authored silhouette or depth.
+ * Build a nail from one design's own outline.
+ *
+ * Every render was drawn on a different nail shape -- stiletto, almond, oval --
+ * so there is no single silhouette to share. Sampling the design's own outline
+ * gives each nail its true shape, and because the surface is parameterised by
+ * that same outline the UVs are an exact 1:1 map of the artwork: nothing is
+ * stretched, and no pixel from outside the silhouette can reach the surface.
  */
-function extractNailGeometry(scene: THREE.Group) {
-  scene.updateMatrixWorld(true);
+function buildNailGeometry(outline: NailOutline) {
+  const { left, right, aspect } = outline;
+  const rows = left.length;
+  const width = aspect * NAIL_HEIGHT;
 
-  let sourceMesh: THREE.Mesh | null = null;
-  scene.traverse((object) => {
-    if (!sourceMesh && object instanceof THREE.Mesh) sourceMesh = object;
-  });
+  let widest = 0;
+  for (let row = 0; row < rows; row += 1) widest = Math.max(widest, right[row] - left[row]);
 
-  if (!sourceMesh) throw new Error('nail-base.glb does not contain a mesh');
+  const perLayer = rows * COLUMNS;
+  const positions = new Float32Array(perLayer * 2 * 3);
+  const uvs = new Float32Array(perLayer * 2 * 2);
+  const indices: number[] = [];
 
-  const mesh = sourceMesh as THREE.Mesh;
-  const geometry = mesh.geometry.clone();
-  geometry.applyMatrix4(mesh.matrixWorld);
-  geometry.computeBoundingBox();
+  // Layer 0 is the glossy top, layer 1 a shallower underside; they meet exactly
+  // at the silhouette edge, so the nail reads as solid when it turns edge-on.
+  for (let layer = 0; layer < 2; layer += 1) {
+    const facing = layer === 0 ? 1 : -UNDERSIDE;
+    for (let row = 0; row < rows; row += 1) {
+      const v = row / (rows - 1);
+      const edgeL = left[row];
+      const edgeR = right[row];
+      const relative = (edgeR - edgeL) / widest;
+      for (let column = 0; column < COLUMNS; column += 1) {
+        const across = column / (COLUMNS - 1);
+        const u = edgeL + (edgeR - edgeL) * across;
+        const dome = Math.pow(Math.max(0, 1 - (2 * across - 1) ** 2), 0.62);
+        const index = layer * perLayer + row * COLUMNS + column;
 
-  const bounds = geometry.boundingBox;
-  if (!bounds) throw new Error('Unable to measure nail-base.glb');
-
-  const center = bounds.getCenter(new THREE.Vector3());
-  const size = bounds.getSize(new THREE.Vector3());
-  const scale = 3.25 / size.y;
-
-  geometry.translate(-center.x, -center.y, -center.z);
-  geometry.scale(scale, scale, scale);
-
-  // The authored UV island uses only the central portion of UV space. Expand
-  // it to 0..1 so each supplied design crop fills the GLB's complete surface.
-  const uv = geometry.getAttribute('uv') as THREE.BufferAttribute | undefined;
-  if (uv) {
-    let minU = Infinity;
-    let maxU = -Infinity;
-    let minV = Infinity;
-    let maxV = -Infinity;
-
-    for (let index = 0; index < uv.count; index += 1) {
-      minU = Math.min(minU, uv.getX(index));
-      maxU = Math.max(maxU, uv.getX(index));
-      minV = Math.min(minV, uv.getY(index));
-      maxV = Math.max(maxV, uv.getY(index));
+        // The turntable group rolls 180 degrees about Z, which would otherwise
+        // land the artwork's left edge on the right of the screen.
+        positions[index * 3] = (0.5 - u) * width;
+        positions[index * 3 + 1] = -NAIL_HEIGHT / 2 + v * NAIL_HEIGHT;
+        positions[index * 3 + 2] = facing * DOME_RATIO * width * dome * Math.sqrt(relative)
+          - TIP_DROOP * NAIL_HEIGHT * v * v;
+        uvs[index * 2] = u;
+        uvs[index * 2 + 1] = v;
+      }
     }
-
-    const width = maxU - minU;
-    const height = maxV - minV;
-    for (let index = 0; index < uv.count; index += 1) {
-      uv.setXY(index, (uv.getX(index) - minU) / width, (uv.getY(index) - minV) / height);
-    }
-    uv.needsUpdate = true;
   }
 
+  for (let layer = 0; layer < 2; layer += 1) {
+    for (let row = 0; row < rows - 1; row += 1) {
+      for (let column = 0; column < COLUMNS - 1; column += 1) {
+        const a = layer * perLayer + row * COLUMNS + column;
+        const b = a + 1;
+        const c = a + COLUMNS;
+        const d = c + 1;
+        if (layer === 0) indices.push(a, c, b, b, c, d);
+        else indices.push(a, b, c, b, d, c);
+      }
+    }
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+  geometry.setIndex(indices);
   geometry.computeVertexNormals();
   geometry.computeBoundingSphere();
   return geometry;
@@ -80,15 +99,24 @@ export function NailScene() {
   const { size } = useThree();
   const isMobile = size.width < 768;
 
-  const { scene } = useGLTF(nailBaseUrl);
-  const geometry = useMemo(() => extractNailGeometry(scene), [scene]);
   const loadedTextures = useTexture(nailDesigns.map((design) => design.image));
+
+  const geometries = useMemo(
+    () => nailDesigns.map((design) => {
+      const outline = nailOutlines[design.id];
+      if (!outline) throw new Error(`No outline for nail design "${design.id}"`);
+      return buildNailGeometry(outline);
+    }),
+    [],
+  );
 
   const textures = useMemo(
     () => loadedTextures.map((source, index) => {
       const texture = source.clone();
       const crop = nailDesigns[index].textureCrop;
       texture.colorSpace = THREE.SRGBColorSpace;
+      // flipY off keeps v=0 on the image's top row, which is where each
+      // outline's first sample -- the cuticle end -- was taken from.
       texture.flipY = false;
       texture.anisotropy = 8;
       texture.wrapS = THREE.ClampToEdgeWrapping;
@@ -102,16 +130,19 @@ export function NailScene() {
   );
 
   const materials = useMemo(
-    () => textures.map((texture, index) => new THREE.MeshPhysicalMaterial({
-      map: texture,
-      color: '#ffffff',
-      metalness: index === 3 ? 0.58 : 0,
-      roughness: index === 3 ? 0.1 : 0.16,
-      clearcoat: 1,
-      clearcoatRoughness: 0.07,
-      envMapIntensity: index === 3 ? 1.05 : 0.62,
-      side: THREE.DoubleSide,
-    })),
+    () => textures.map((texture, index) => {
+      const isChrome = nailDesigns[index].finish === 'chrome';
+      return new THREE.MeshPhysicalMaterial({
+        map: texture,
+        color: '#ffffff',
+        metalness: isChrome ? 0.58 : 0,
+        roughness: isChrome ? 0.1 : 0.16,
+        clearcoat: 1,
+        clearcoatRoughness: 0.07,
+        envMapIntensity: isChrome ? 1.05 : 0.62,
+        side: THREE.DoubleSide,
+      });
+    }),
     [textures],
   );
 
@@ -152,10 +183,10 @@ export function NailScene() {
   }, []);
 
   useEffect(() => () => {
-    geometry.dispose();
+    geometries.forEach((item) => item.dispose());
     textures.forEach((texture) => texture.dispose());
     materials.forEach((material) => material.dispose());
-  }, [geometry, materials, textures]);
+  }, [geometries, materials, textures]);
 
   useFrame((state, delta) => {
     if (!turntableRef.current) return;
@@ -204,7 +235,7 @@ export function NailScene() {
           <mesh
             key={design.id}
             ref={(node) => { nailRefs.current[index] = node; }}
-            geometry={geometry}
+            geometry={geometries[index]}
             material={materials[index]}
             visible={index === 0}
             castShadow
@@ -217,5 +248,3 @@ export function NailScene() {
     </>
   );
 }
-
-useGLTF.preload(nailBaseUrl);

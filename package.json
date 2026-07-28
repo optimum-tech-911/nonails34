@@ -13,6 +13,7 @@
     "@gsap/react": "^2.1.2",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
+    "@supabase/supabase-js": "^2.111.0",
     "@tailwindcss/vite": "^4.3.2",
     "@types/three": "^0.185.0",
     "clsx": "^2.1.1",
@@ -20,6 +21,7 @@
     "lucide-react": "^1.23.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
+    "react-router-dom": "^7.18.1",
     "tailwind-merge": "^3.6.0",
     "three": "^0.185.1"
   },

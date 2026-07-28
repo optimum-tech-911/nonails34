@@ -1,0 +1,21 @@
+L’Atelier admin frontend — verified release
+
+Runtime used for verification
+- Node.js: v22.16.0
+- npm: 10.9.2
+
+Release checks
+- npm run typecheck: PASS
+- npm run build: PASS
+- npm run verify:interactions: 15/15 PASS
+- npm run verify:visual: PASS
+- npm audit: 0 vulnerabilities
+- Routes × viewports checked: 30
+- Console errors: 0
+- Page errors: 0
+- Horizontal overflow cases: 0
+- Empty interactive controls: 0
+- Duplicate IDs: 0
+- axe WCAG A/AA violations: 0
+
+See qa-artifacts/QA_REPORT.md for the detailed report.

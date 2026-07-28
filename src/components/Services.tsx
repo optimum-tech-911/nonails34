@@ -1,56 +1,18 @@
-import { ArrowRight, Sparkles, HeartHandshake, Scissors, Palette, Droplet, Star } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowRight, Sparkles, HeartHandshake, Scissors, Palette, Star } from 'lucide-react';
 import { useScrollReveal, useStaggerReveal } from '../hooks/useAnimations';
 import { siteImages } from '../data/siteImages';
+import { fetchBookingContext, type PublicService } from '../lib/booking';
+import { Link } from 'react-router-dom';
 
-// Move data here to add JSX icons, or keep it in data file and map icons. Let's just define the enhanced data here for ease.
-const services = [
-  {
-    id: 'pose-complete',
-    title: 'Pose complète',
-    description: 'Une construction complète, équilibrée selon votre main, avec la forme et la couleur de votre choix.',
-    price: 'Dès 65 €',
-    icon: <Sparkles className="w-6 h-6 text-brand-gold" />
-  },
-  {
-    id: 'remplissage',
-    title: 'Remplissage',
-    description: 'L’entretien essentiel pour rééquilibrer la structure et retrouver une finition impeccable.',
-    price: 'Dès 45 €',
-    icon: <HeartHandshake className="w-6 h-6 text-brand-gold" />
-  },
-  {
-    id: 'gainage',
-    title: 'Gainage',
-    description: 'Un renfort fin sur ongles naturels pour gagner en solidité sans perdre en élégance.',
-    price: 'Dès 40 €',
-    icon: <Star className="w-6 h-6 text-brand-gold" />
-  },
-  {
-    id: 'nail-art',
-    title: 'Nail art',
-    description: 'Une composition à votre image : lignes fines, chrome, matière, détails peints ou bijoux.',
-    price: 'Sur devis',
-    icon: <Palette className="w-6 h-6 text-brand-gold" />
-  },
-  {
-    id: 'french-babyboomer',
-    title: 'French / Baby boomer',
-    description: 'Deux signatures lumineuses, tracées avec précision et adaptées à votre carnation.',
-    price: '+ 10 €',
-    icon: <Droplet className="w-6 h-6 text-brand-gold" />
-  },
-  {
-    id: 'depose',
-    title: 'Dépose',
-    description: 'Un retrait maîtrisé, suivi d’une remise en forme et d’un soin de l’ongle naturel.',
-    price: '25 €',
-    icon: <Scissors className="w-6 h-6 text-brand-gold" />
-  }
-];
+const serviceIcons = [Sparkles, HeartHandshake, Star, Scissors, Palette];
+const formatPrice = (cents: number) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(cents / 100);
 
 export function Services() {
+  const [services, setServices] = useState<PublicService[]>([]);
   useScrollReveal('.service-reveal');
   useStaggerReveal('.services-grid', '.service-card');
+  useEffect(() => { fetchBookingContext().then((context) => setServices(context.services)).catch(() => undefined); }, []);
 
   return (
     <section id="services" className="relative bg-brand-cream py-24 md:py-36">
@@ -62,9 +24,9 @@ export function Services() {
         <div className="service-reveal mb-16 grid items-end gap-7 md:mb-20 md:grid-cols-[1.2fr_0.8fr] md:gap-16">
           <div>
             <div className="editorial-kicker mb-6">La carte des prestations</div>
-            <h2 className="max-w-[14ch] font-serif text-4xl leading-[1.06] text-brand-chocolate md:text-6xl">
+            <h1 className="max-w-[14ch] font-serif text-4xl leading-[1.06] text-brand-chocolate md:text-6xl">
               Le bon protocole, pour vos ongles <em className="font-normal text-brand-burgundy">et votre rythme.</em>
-            </h2>
+            </h1>
           </div>
           <p className="max-w-xl text-base leading-relaxed text-brand-chocolate/65 md:text-lg">
             Chaque rendez-vous commence par un échange. Ensemble, nous choisissons la technique juste selon vos ongles, votre style et le temps que vous souhaitez leur consacrer.
@@ -98,10 +60,10 @@ export function Services() {
               <span className="absolute right-7 top-6 font-serif text-4xl text-brand-nude/35 transition-colors group-hover:text-brand-gold/35">{String(index + 1).padStart(2, '0')}</span>
               <div className="relative z-10 mb-6">
                 <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-full border border-brand-gold/20 bg-brand-cream shadow-sm transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110 group-hover:bg-brand-gold/10 md:mb-8 md:h-14 md:w-14">
-                  {service.icon}
+                  {(() => { const Icon = serviceIcons[index % serviceIcons.length]; return <Icon className="h-6 w-6 text-brand-gold" />; })()}
                 </div>
                 <h3 className="text-2xl font-serif text-brand-chocolate mb-4 group-hover:text-brand-gold transition-colors duration-300">
-                  {service.title}
+                  {service.name}
                 </h3>
                 <p className="text-brand-chocolate/60 leading-relaxed min-h-[4rem] group-hover:text-brand-chocolate/80 transition-colors">
                   {service.description}
@@ -110,7 +72,7 @@ export function Services() {
               
               <div className="relative z-10 mt-auto pt-6 border-t border-brand-nude/30 flex items-center justify-between">
                 <span className="text-sm text-brand-chocolate/40 uppercase tracking-widest font-medium group-hover:text-brand-gold/60 transition-colors">Tarif</span>
-                <span className="text-brand-chocolate font-medium tracking-wide text-lg">{service.price}</span>
+                <span className="text-brand-chocolate font-medium tracking-wide text-lg">{formatPrice(service.price_cents)}</span>
               </div>
             </div>
           ))}
@@ -121,9 +83,9 @@ export function Services() {
             <p className="font-serif text-xl md:text-2xl">Vous hésitez entre deux prestations ?</p>
             <p className="mt-1 text-sm text-brand-cream/65">Décrivez-moi vos ongles et votre envie, je vous guiderai vers le bon choix.</p>
           </div>
-          <a href="#contact" className="premium-button inline-flex shrink-0 items-center gap-3 rounded-full bg-brand-cream px-6 py-3 text-sm font-semibold text-brand-burgundy">
-            Être conseillée <ArrowRight className="h-4 w-4" />
-          </a>
+          <Link to="/reservation" className="premium-button inline-flex shrink-0 items-center gap-3 rounded-full bg-brand-cream px-6 py-3 text-sm font-semibold text-brand-burgundy">
+            Voir les disponibilités <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </div>
     </section>

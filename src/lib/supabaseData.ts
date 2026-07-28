@@ -1,36 +1,93 @@
-import type { Appointment, Client, InboxMessage } from '../data/adminData';
+import type { Appointment, Client, InboxMessage } from '../data/adminData'
+import { supabase } from './supabase'
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL ?? 'https://cqiaahfndgydvpqtpmed.supabase.co';
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY ?? import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-
-interface ClientSpacePayload {
-  profile?: { id?: string; full_name?: string; email?: string; role?: string; created_at?: string };
-  appointments?: Array<{ id: string; service: string; starts_at: string; duration_minutes: number; status: Appointment['status']; notes?: string; amount_cents?: number }>;
-  notes?: Array<{ id: string; body: string; created_at: string }>;
-  messages?: Array<{ message?: { id: string; sender_name: string; sender_email: string; subject: string; body: string; status: InboxMessage['status']; received_at: string }; replies?: Array<{ body: string; created_at: string }> }>;
+type ClientSpacePayload = {
+  profile?: { id?: string; full_name?: string; email?: string; phone?: string; created_at?: string }
+  client?: { id?: string; name?: string; email?: string; phone?: string; joined_at?: string; notes?: string; tags?: string[] }
+  appointments?: Array<{ id: string; service_name: string; starts_at: string; duration_minutes: number; status: Appointment['status']; notes?: string; price_cents?: number }>
+  messages?: Array<{ conversation_id: string; subject: string; body: string; direction: 'incoming' | 'outgoing'; created_at: string }>
 }
 
 function initials(name: string) {
-  return name.split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase();
+  return name.split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase()
 }
 
-export async function fetchClientSpace(): Promise<{ client: Client; appointments: Appointment[]; messages: InboxMessage[] } | null> {
-  const accessToken = sessionStorage.getItem('atelier-access-token');
-  if (!supabaseAnonKey || !accessToken) return null;
-  const response = await fetch(`${supabaseUrl}/rest/v1/rpc/get_client_space`, {
-    method: 'POST',
-    headers: { apikey: supabaseAnonKey, Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
-  });
-  if (!response.ok) return null;
-  const payload = await response.json() as ClientSpacePayload;
-  const profile = payload.profile;
-  if (!profile?.id) return null;
-  const name = profile.full_name ?? 'Cliente';
+export async function fetchClientSpace(): Promise<{ client: Client; appointments: Appointment[]; messages: InboxMessage[] }> {
+  const { data, error } = await supabase.rpc('get_client_space')
+  if (error) throw new Error(error.message)
+  const payload = data as ClientSpacePayload
+  const profile = payload.profile
+  const clientRow = payload.client
+  if (!profile?.id || !clientRow?.id) throw new Error('Votre fiche cliente n’est pas encore reliée à ce compte.')
+
+  const name = clientRow.name || profile.full_name || 'Cliente'
   const appointments = (payload.appointments ?? []).map((appointment) => {
-    const date = new Date(appointment.starts_at);
-    return { id: appointment.id, clientId: profile.id as string, service: appointment.service, date: date.toISOString().slice(0, 10), time: date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }), duration: appointment.duration_minutes, status: appointment.status, notes: appointment.notes ?? '', amount: Math.round((appointment.amount_cents ?? 0) / 100) };
-  });
-  const messages = (payload.messages ?? []).flatMap((thread) => thread.message ? [{ id: thread.message.id, sender: thread.message.sender_name, email: thread.message.sender_email, subject: thread.message.subject, preview: thread.message.body.slice(0, 90), body: thread.message.body, receivedAt: new Date(thread.message.received_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }), status: thread.message.status, initials: initials(thread.message.sender_name), color: 'mauve', relatedClientId: profile.id }] : []);
-  const sharedNote = (payload.notes ?? []).map((note) => note.body).join(' ');
-  return { client: { id: profile.id, name, email: profile.email ?? '', phone: '', joinedAt: profile.created_at?.slice(0, 10) ?? new Date().toISOString().slice(0, 10), lastVisit: appointments.find((appointment) => appointment.status === 'completed')?.date ?? '', visits: appointments.filter((appointment) => appointment.status === 'completed').length, favoriteService: appointments[0]?.service ?? 'Votre prestation', initials: initials(name), color: 'mauve', tags: [], notes: sharedNote || 'Votre atelier ajoutera bientôt un conseil personnalisé ici.' }, appointments, messages };
+    const date = new Date(appointment.starts_at)
+    return {
+      id: appointment.id,
+      clientId: clientRow.id as string,
+      service: appointment.service_name || 'Prestation',
+      date: date.toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' }),
+      time: date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }),
+      duration: appointment.duration_minutes,
+      status: appointment.status,
+      notes: appointment.notes ?? '',
+      amount: Math.round((appointment.price_cents ?? 0) / 100),
+    }
+  })
+
+  const byConversation = new Map<string, ClientSpacePayload['messages']>()
+  for (const message of payload.messages ?? []) {
+    const current = byConversation.get(message.conversation_id) ?? []
+    current.push(message)
+    byConversation.set(message.conversation_id, current)
+  }
+  const messages: InboxMessage[] = Array.from(byConversation.entries()).map(([conversationId, thread]) => {
+    const sorted = [...(thread ?? [])].sort((a, b) => a.created_at.localeCompare(b.created_at))
+    const latest = sorted.at(-1)
+    const body = sorted.map((item) => `${item.direction === 'outgoing' ? 'Atelier' : 'Vous'} : ${item.body}`).join('\n\n')
+    return {
+      id: conversationId,
+      sender: name,
+      email: clientRow.email || profile.email || '',
+      subject: latest?.subject || 'Conversation',
+      preview: latest?.body.slice(0, 90) || '',
+      body,
+      receivedAt: latest ? new Date(latest.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '',
+      status: 'read',
+      initials: initials(name),
+      color: 'mauve',
+      relatedClientId: clientRow.id,
+    }
+  })
+
+  const completed = appointments.filter((appointment) => appointment.status === 'completed')
+  return {
+    client: {
+      id: clientRow.id,
+      name,
+      email: clientRow.email || profile.email || '',
+      phone: clientRow.phone || profile.phone || '',
+      joinedAt: clientRow.joined_at || profile.created_at?.slice(0, 10) || '',
+      lastVisit: completed.at(-1)?.date || '',
+      visits: completed.length,
+      favoriteService: completed[0]?.service || 'À découvrir',
+      initials: initials(name),
+      color: 'mauve',
+      tags: clientRow.tags ?? [],
+      notes: clientRow.notes || 'Votre atelier n’a pas encore ajouté de conseil personnalisé.',
+    },
+    appointments,
+    messages,
+  }
+}
+
+export async function sendClientMessage(subject: string, body: string, conversationId?: string) {
+  const { data, error } = await supabase.rpc('send_client_message', {
+    p_conversation_id: conversationId || null,
+    p_subject: subject,
+    p_body: body,
+  })
+  if (error) throw new Error(error.message)
+  return data
 }

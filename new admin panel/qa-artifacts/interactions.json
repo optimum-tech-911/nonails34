@@ -1,0 +1,72 @@
+{
+  "interactions": [
+    {
+      "name": "Global command palette opens and closes",
+      "status": "passed"
+    },
+    {
+      "name": "New appointment modal opens and closes",
+      "status": "passed"
+    },
+    {
+      "name": "Notification panel opens",
+      "status": "passed"
+    },
+    {
+      "name": "Reservations week/day/list modes work",
+      "status": "passed"
+    },
+    {
+      "name": "Messages can be opened and replied to",
+      "status": "passed"
+    },
+    {
+      "name": "Client drawer opens",
+      "status": "passed"
+    },
+    {
+      "name": "Service edit modal opens",
+      "status": "passed"
+    },
+    {
+      "name": "Inventory drawer and restock action work",
+      "status": "passed"
+    },
+    {
+      "name": "Checkout selection exposes payment action",
+      "status": "passed"
+    },
+    {
+      "name": "Settings tabs switch",
+      "status": "passed"
+    },
+    {
+      "name": "Primary actions expose visible hover feedback",
+      "status": "passed"
+    },
+    {
+      "name": "Keyboard focus is clearly visible",
+      "status": "passed"
+    },
+    {
+      "name": "A complete appointment can be created",
+      "status": "passed"
+    },
+    {
+      "name": "A new service is created and rendered",
+      "status": "passed"
+    },
+    {
+      "name": "Profile and settings utility actions respond",
+      "status": "passed"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "summary": {
+    "passed": 15,
+    "total": 15,
+    "consoleErrors": 0,
+    "pageErrors": 0
+  }
+}

@@ -1,7 +1,8 @@
-import { Suspense, useEffect, useRef } from 'react';
+import { Suspense, useLayoutEffect, useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Link } from 'react-router-dom';
 import { NailScene } from './NailScene';
 import { nailDesigns } from '../data/nailDesigns';
 
@@ -19,7 +20,7 @@ export function ScrollNailHero() {
   const dotRefs = useRef<Array<HTMLDivElement | null>>([]);
   const activeIndexRef = useRef(0);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!containerRef.current || !bgRef.current) return;
 
     const context = gsap.context(() => {
@@ -174,28 +175,28 @@ export function ScrollNailHero() {
 
                 {index === 0 && (
                   <div className="pointer-events-auto mt-4 flex items-center gap-4">
-                    <a
-                      href="#contact"
+                    <Link
+                      to="/reservation"
                       className="premium-button flex min-h-12 flex-1 items-center justify-center rounded-full bg-brand-burgundy px-5 text-sm font-medium text-brand-cream shadow-[0_12px_30px_rgba(104,38,58,0.2)] transition active:scale-[0.98]"
                     >
                       Réserver
-                    </a>
-                    <a
-                      href="#gallery"
+                    </Link>
+                    <Link
+                      to="/galerie"
                       className="flex min-h-12 items-center justify-center px-1 text-sm font-medium text-brand-chocolate underline decoration-brand-gold/60 underline-offset-4"
                     >
                       Voir la galerie
-                    </a>
+                    </Link>
                   </div>
                 )}
 
                 {index === nailDesigns.length - 1 && (
-                  <a
-                    href="#contact"
+                  <Link
+                    to="/reservation"
                     className="premium-button pointer-events-auto mt-4 flex min-h-12 w-full items-center justify-center rounded-full bg-brand-burgundy px-6 text-sm font-medium text-brand-cream shadow-[0_12px_30px_rgba(104,38,58,0.2)] transition active:scale-[0.98]"
                   >
                     Réserver mon moment beauté
-                  </a>
+                  </Link>
                 )}
               </div>
             </div>
@@ -227,12 +228,12 @@ export function ScrollNailHero() {
                       Une manucure pensée comme un bijou : précise, personnelle et faite pour durer.
                     </p>
                     <div className="pointer-events-auto flex flex-wrap gap-3">
-                      <a href="#contact" className="premium-button rounded-full bg-brand-burgundy px-8 py-4 font-medium text-brand-cream shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl">
+                      <Link to="/reservation" className="premium-button rounded-full bg-brand-burgundy px-8 py-4 font-medium text-brand-cream shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl">
                         Réserver un rendez-vous
-                      </a>
-                      <a href="#gallery" className="rounded-full border border-brand-chocolate/15 bg-white/65 px-8 py-4 font-medium text-brand-chocolate backdrop-blur-md transition hover:bg-white">
+                      </Link>
+                      <Link to="/galerie" className="rounded-full border border-brand-chocolate/15 bg-white/65 px-8 py-4 font-medium text-brand-chocolate backdrop-blur-md transition hover:bg-white">
                         Voir les réalisations
-                      </a>
+                      </Link>
                     </div>
                   </>
                 ) : (
@@ -247,9 +248,9 @@ export function ScrollNailHero() {
                       {design.subtitle}
                     </p>
                     {index === nailDesigns.length - 1 && (
-                      <a href="#contact" className="premium-button pointer-events-auto mt-8 inline-block rounded-full bg-brand-burgundy px-9 py-4 font-medium text-brand-cream shadow-xl transition hover:-translate-y-0.5 hover:shadow-2xl">
+                      <Link to="/reservation" className="premium-button pointer-events-auto mt-8 inline-block rounded-full bg-brand-burgundy px-9 py-4 font-medium text-brand-cream shadow-xl transition hover:-translate-y-0.5 hover:shadow-2xl">
                         Réserver mon moment beauté
-                      </a>
+                      </Link>
                     )}
                   </>
                 )}
