@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { gallery, galleryCategories } from '../data/gallery';
 import { cn } from '../lib/utils';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
@@ -118,7 +119,13 @@ export function Gallery() {
         </div>
       </div>
 
-      {selectedItem && (
+      {/*
+        Rendered into <body>. A lightbox must not sit inside the page tree: any
+        ancestor with a transform, filter or backdrop-filter silently becomes
+        the containing block for position:fixed, which is what pushed this
+        overlay to the middle of the page instead of the viewport.
+      */}
+      {selectedItem && createPortal(
         <div
           className="fixed inset-0 z-[200] flex items-center justify-center bg-brand-chocolate/90 p-4 backdrop-blur-xl md:p-8"
           role="dialog"
@@ -134,9 +141,16 @@ export function Gallery() {
           <button type="button" onClick={() => showRelativeItem(-1)} className="absolute left-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white hover:text-brand-chocolate md:left-8" aria-label="Création précédente">
             <ChevronLeft className="h-5 w-5" />
           </button>
-          <figure className="flex max-h-[88svh] max-w-5xl flex-col items-center">
-            <img src={selectedItem.src} alt={selectedItem.alt} className="max-h-[68svh] max-w-full rounded-[1.5rem] object-contain shadow-2xl" />
-            <figcaption className="mt-5 max-w-xl text-center">
+          {/* The image flexes into whatever the caption leaves, so a long
+              description on a short phone shrinks the photo instead of
+              pushing it off screen. min-h-0 is required for that to work. */}
+          <figure className="flex max-h-[88svh] w-full max-w-5xl flex-col items-center">
+            <img
+              src={selectedItem.src}
+              alt={selectedItem.alt}
+              className="min-h-0 w-auto max-w-full flex-1 rounded-[1.5rem] object-contain shadow-2xl"
+            />
+            <figcaption className="mt-5 max-w-xl shrink-0 text-center">
               <span className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-brand-gold">{selectedItem.category}</span>
               <p className="mt-1 font-serif text-xl text-white">{selectedItem.title}</p>
               <p className="mt-2 text-sm leading-relaxed text-white/70">{selectedItem.description}</p>
@@ -145,7 +159,8 @@ export function Gallery() {
           <button type="button" onClick={() => showRelativeItem(1)} className="absolute right-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white hover:text-brand-chocolate md:right-8" aria-label="Création suivante">
             <ChevronRight className="h-5 w-5" />
           </button>
-        </div>
+        </div>,
+        document.body,
       )}
     </section>
   );

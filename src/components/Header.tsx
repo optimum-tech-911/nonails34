@@ -59,6 +59,7 @@ export function Header() {
   }, [isMobileMenuOpen])
 
   return (
+    <>
     <header className={`site-header ${scrolled || isMobileMenuOpen ? 'site-header--solid' : ''}`}>
       <div className="site-header__inner">
         <Link to="/" className="site-brand" aria-label="Nonails — accueil">
@@ -100,7 +101,18 @@ export function Header() {
         </button>
       </div>
 
-      <div id="mobile-site-menu" className={`mobile-site-menu ${isMobileMenuOpen ? 'is-open' : ''}`} aria-hidden={!isMobileMenuOpen}>
+      <div className="site-scroll-progress" aria-hidden="true">
+        <span style={{ transform: `scaleX(${progress})` }} />
+      </div>
+    </header>
+
+    {/*
+      Kept outside <header> on purpose. The header carries backdrop-filter when
+      solid, and a filtered element becomes the containing block for its
+      position:fixed children -- which collapsed this panel to the header's own
+      5rem box and left the page showing through behind it.
+    */}
+    <div id="mobile-site-menu" className={`mobile-site-menu ${isMobileMenuOpen ? 'is-open' : ''}`} aria-hidden={!isMobileMenuOpen}>
         <div className="mobile-site-menu__intro">
           <span>Nonails</span>
           <p>Des créations précises,<br />un moment à vous.</p>
@@ -120,11 +132,7 @@ export function Header() {
             <Link to="/login"><LogIn size={16} />Se connecter ou créer un compte</Link>
           ))}
         </div>
-      </div>
-
-      <div className="site-scroll-progress" aria-hidden="true">
-        <span style={{ transform: `scaleX(${progress})` }} />
-      </div>
-    </header>
+    </div>
+    </>
   )
 }

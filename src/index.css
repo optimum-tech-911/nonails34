@@ -456,7 +456,9 @@ textarea {
 .mobile-site-menu {
   position: fixed;
   inset: 6rem 0 0;
-  z-index: -1;
+  /* Below the header bar (100) so the logo and close button stay on top, but
+     above every page layer. Never negative: it is a full-screen overlay. */
+  z-index: 90;
   display: grid;
   grid-template-columns: .8fr 1.2fr;
   gap: 3rem;
@@ -570,7 +572,11 @@ textarea {
 
 .public-route-page {
   padding-top: 5rem;
-  animation: public-page-enter 620ms cubic-bezier(.22, 1, .36, 1) both;
+  /* `backwards`, never `both`: with `both` the element keeps the final
+     keyframe's transform: translateY(0) forever, and a transformed element
+     becomes the containing block for position:fixed descendants -- which sent
+     the gallery lightbox to the middle of the page instead of the viewport. */
+  animation: public-page-enter 620ms cubic-bezier(.22, 1, .36, 1) backwards;
 }
 
 .public-route-frame {
